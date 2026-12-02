@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="GradeCalcApp.vcxproj" />
+  <Project Path="GradeCalcApp.vcxproj" Id="19cb2771-b53b-42f3-98dd-a2c853aeb267" />
 </Solution>
