@@ -1,9 +1,8 @@
 
-#include "Discipline.h"
 
+#include "Discipline.h"
 #include <stdexcept>
 
-// Constructor
 Discipline::Discipline(int id, const std::string& name, double maxPoints)
     : id(id), name(name), maxPoints(maxPoints), isArchived(false)
 {
@@ -17,7 +16,6 @@ Discipline::Discipline(int id, const std::string& name, double maxPoints)
         throw std::invalid_argument("Maximum points must be positive.");
 }
 
-// Getters
 int Discipline::getId() const
 {
     return id;
@@ -38,7 +36,6 @@ bool Discipline::getIsArchived() const
     return isArchived;
 }
 
-// Edit discipline
 void Discipline::editDiscipline(
     const std::string& newName,
     double newMaxPoints)
@@ -53,13 +50,11 @@ void Discipline::editDiscipline(
     maxPoints = newMaxPoints;
 }
 
-// Archive discipline
 void Discipline::archive()
 {
     isArchived = true;
 }
 
-// Restore discipline
 void Discipline::restore()
 {
     isArchived = false;

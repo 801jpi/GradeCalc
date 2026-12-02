@@ -1,8 +1,11 @@
-﻿#define NOMINMAX
+﻿
+#define NOMINMAX
 
 #include <windows.h>
 #include <iostream>
 #include <limits>
+#include <exception>
+#include "Discipline.h"
 
 int main()
 {
@@ -37,8 +40,46 @@ int main()
         switch (choice)
         {
         case 1:
-            std::cout << "Розділ керування дисциплінами.\n";
+        {
+            try
+            {
+                Discipline discipline(1, "Математика", 100.0);
+
+                std::cout << "\n--- Створення дисципліни ---\n";
+                std::cout << "ID: " << discipline.getId() << '\n';
+                std::cout << "Назва: " << discipline.getName() << '\n';
+                std::cout << "Максимум балів: "
+                    << discipline.getMaxPoints() << '\n';
+
+                discipline.editDiscipline("Фізика", 120.0);
+
+                std::cout << "\n--- Редагування дисципліни ---\n";
+                std::cout << "Нова назва: "
+                    << discipline.getName() << '\n';
+                std::cout << "Новий максимум балів: "
+                    << discipline.getMaxPoints() << '\n';
+
+                discipline.archive();
+
+                std::cout << "\n--- Архівування ---\n";
+                std::cout << "Дисципліна в архіві: "
+                    << (discipline.getIsArchived() ? "Так" : "Ні")
+                    << '\n';
+
+                discipline.restore();
+
+                std::cout << "\n--- Відновлення ---\n";
+                std::cout << "Дисципліна в архіві: "
+                    << (discipline.getIsArchived() ? "Так" : "Ні")
+                    << '\n';
+            }
+            catch (const std::exception& error)
+            {
+                std::cout << "Помилка: " << error.what() << '\n';
+            }
+
             break;
+        }
 
         case 2:
             std::cout << "Розділ перегляду оцінок.\n";
