@@ -5,7 +5,7 @@
 #include <iostream>
 #include <limits>
 #include <exception>
-#include "Discipline.h"
+#include "include/Discipline.h"
 
 int main()
 {

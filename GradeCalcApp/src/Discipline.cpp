@@ -1,6 +1,6 @@
 
 
-#include "Discipline.h"
+#include "../include/Discipline.h"
 #include <stdexcept>
 
 Discipline::Discipline(int id, const std::string& name, double maxPoints)
