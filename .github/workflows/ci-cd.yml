@@ -1,0 +1,58 @@
+
+name: GradeCalc CI/CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v3
+
+      - name: Show commit author
+        shell: pwsh
+        run: |
+          $author = git log -1 --format="%an"
+          $email = git log -1 --format="%ae"
+          Write-Host "Commit author: $author"
+          Write-Host "Commit email: $email"
+          Write-Host "Triggered by: $env:GITHUB_ACTOR"
+
+      - name: Build GradeCalc
+        shell: pwsh
+        run: |
+          $outDir = Join-Path $env:GITHUB_WORKSPACE "artifacts"
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+
+          msbuild ".\GradeCalcApp\GradeCalcApp.vcxproj" /m /p:Configuration=Release /p:Platform=x64 "/p:OutDir=$outDir\"
+
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+          $exePath = Join-Path $outDir "GradeCalcApp.exe"
+          if (-not (Test-Path $exePath)) {
+            throw "Build output not found: $exePath"
+          }
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v1.0.${{ github.run_number }}"
+          $title = "GradeCalc $tag"
+          $notes = "Automated release.`nCommit: $env:GITHUB_SHA`nTriggered by: $env:GITHUB_ACTOR"
+
+          gh release create $tag "$env:GITHUB_WORKSPACE\artifacts\GradeCalcApp.exe" --title $title --notes $notes --target $env:GITHUB_SHA
